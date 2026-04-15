@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #232323;
+    color: white;
+    padding: 40px 20px;
+}
+
+.header-section {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.input-section {
+    background: #2e2e2e;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+input {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #1a1a1a;
+    color: white;
+}
+
+button {
+    padding: 12px;
+    background-color: #452b52;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+.board {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.column {
+    width: 320px;
+    min-height: 450px;
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.column h2 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.card {
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 6px solid;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: 0.3s;
+}
+
+.checkbox-tarefa {
+    margin-top: 5px;
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+}
+
+/* Cores das Categorias */
+.card-urgente { background-color: #561C24; border-color: #ff4d4d; }
+.card-atencao { background-color: #BF932A; border-color: #ffd700; }
+.card-lembrar { background-color: #537942; border-color: #90ee90; }
+
+/* Estilo para Tarefa Concluída */
+.concluida {
+    opacity: 0.4;
+    text-decoration: line-through;
+    filter: grayscale(100%);
+}
+
+.card strong { display: block; font-size: 1.1rem; }
+.card span { font-size: 0.85rem; opacity: 0.8; }

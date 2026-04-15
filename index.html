@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Organizador Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header-section">
+        <h1>Organizador de Estudos</h1>
+        <div class="input-section">
+            <input type="text" id="materia" placeholder="Matéria (ex: Matemática)">
+            <input type="text" id="tarefa" placeholder="Descrição da prova/trabalho">
+            <input type="date" id="dataEntrega">
+            <button onclick="adicionarTarefa()">Adicionar Tarefa</button>
+        </div>
+    </div>
+
+    <div class="board">
+        <div class="column" id="col-urgente">
+            <h2 style="color: #ff6b6b;">🔴 Urgente</h2>
+            <div class="lista" id="lista-urgente"></div>
+        </div>
+
+        <div class="column" id="col-atencao">
+            <h2 style="color: #BF932A;">🟡 Atenção</h2>
+            <div class="lista" id="lista-atencao"></div>
+        </div>
+
+        <div class="column" id="col-lembrar">
+            <h2 style="color: #537942;">🟢 Lembrar</h2>
+            <div class="lista" id="lista-lembrar"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
