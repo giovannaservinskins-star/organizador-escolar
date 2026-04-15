@@ -1,4 +1,7 @@
-let tarefas = [];
+let tarefas = JSON.parse(localStorage.getItem('minhasTarefas')) || [];
+
+// Renderiza as tarefas assim que a página carrega
+window.onload = renderizarTarefas;
 
 function adicionarTarefa() {
     const materia = document.getElementById('materia').value;
@@ -19,13 +22,8 @@ function adicionarTarefa() {
     };
 
     tarefas.push(novaTarefa);
+    salvarERenderizar();
     
-    // Organiza por ordem de urgência (data mais próxima primeiro)
-    tarefas.sort((a, b) => a.data - b.data);
-    
-    renderizarTarefas();
-    
-    // Limpa os campos após adicionar
     document.getElementById('materia').value = '';
     document.getElementById('tarefa').value = '';
     document.getElementById('dataEntrega').value = '';
@@ -35,8 +33,14 @@ function alternarTarefa(id) {
     const tarefa = tarefas.find(t => t.id === id);
     if (tarefa) {
         tarefa.concluida = !tarefa.concluida;
-        renderizarTarefas();
+        salvarERenderizar();
     }
+}
+
+function salvarERenderizar() {
+    tarefas.sort((a, b) => new Date(a.data) - new Date(b.data));
+    localStorage.setItem('minhasTarefas', JSON.stringify(tarefas));
+    renderizarTarefas();
 }
 
 function renderizarTarefas() {
@@ -48,22 +52,12 @@ function renderizarTarefas() {
     hoje.setHours(0,0,0,0);
 
     tarefas.forEach(t => {
-        const diffTempo = t.data - hoje;
+        const dataTarefa = new Date(t.data);
+        const diffTempo = dataTarefa - hoje;
         const diffDias = Math.ceil(diffTempo / (1000 * 60 * 60 * 24));
 
-        let categoria = '';
-        let classeCard = '';
-
-        if (diffDias <= 3) {
-            categoria = 'lista-urgente';
-            classeCard = 'card-urgente';
-        } else if (diffDias <= 7) {
-            categoria = 'lista-atencao';
-            classeCard = 'card-atencao';
-        } else {
-            categoria = 'lista-lembrar';
-            classeCard = 'card-lembrar';
-        }
+        let categoria = diffDias <= 3 ? 'lista-urgente' : (diffDias <= 7 ? 'lista-atencao' : 'lista-lembrar');
+        let classeCard = diffDias <= 3 ? 'card-urgente' : (diffDias <= 7 ? 'card-atencao' : 'card-lembrar');
 
         const div = document.createElement('div');
         div.className = `card ${classeCard} ${t.concluida ? 'concluida' : ''}`;
@@ -75,7 +69,7 @@ function renderizarTarefas() {
             <div>
                 <strong>${t.materia}</strong>
                 <p>${t.descricao}</p>
-                <span>Entrega: ${t.data.toLocaleDateString('pt-BR')}</span>
+                <span>Entrega: ${dataTarefa.toLocaleDateString('pt-BR')}</span>
             </div>
         `;
 
