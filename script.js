@@ -1,78 +1,81 @@
 let tarefas = JSON.parse(localStorage.getItem('minhasTarefas')) || [];
 
-// Renderiza as tarefas assim que a página carrega
-window.onload = renderizarTarefas;
+window.onload = () => {
+    renderizarTarefas();
+};
 
 function adicionarTarefa() {
-    const materia = document.getElementById('materia').value;
-    const descricao = document.getElementById('tarefa').value;
-    const dataInput = document.getElementById('dataEntrega').value;
+    const mat = document.getElementById('materia').value;
+    const desc = document.getElementById('tarefa').value;
+    const data = document.getElementById('dataEntrega').value;
 
-    if (!materia || !dataInput) {
-        alert("Ops! Preencha a matéria e a data de entrega.");
-        return;
-    }
+    if (!mat || !data) return alert("Preencha a matéria e a data de entrega!");
 
-    const novaTarefa = {
-        materia,
-        descricao,
-        data: new Date(dataInput + "T00:00:00"),
-        id: Date.now(),
-        concluida: false
-    };
+    tarefas.push({ 
+        materia: mat, 
+        descricao: desc, 
+        data: data, 
+        id: Date.now(), 
+        concluida: false 
+    });
 
-    tarefas.push(novaTarefa);
     salvarERenderizar();
     
+    // Limpar campos
     document.getElementById('materia').value = '';
     document.getElementById('tarefa').value = '';
     document.getElementById('dataEntrega').value = '';
 }
 
 function alternarTarefa(id) {
-    const tarefa = tarefas.find(t => t.id === id);
-    if (tarefa) {
-        tarefa.concluida = !tarefa.concluida;
+    const t = tarefas.find(x => x.id === id);
+    if(t) t.concluida = !t.concluida;
+    salvarERenderizar();
+}
+
+function excluirTarefa(id) {
+    if(confirm("Deseja apagar essa tarefa?")) {
+        tarefas = tarefas.filter(t => t.id !== id);
         salvarERenderizar();
     }
 }
 
 function salvarERenderizar() {
+    // Ordena por data (mais próximas primeiro)
     tarefas.sort((a, b) => new Date(a.data) - new Date(b.data));
     localStorage.setItem('minhasTarefas', JSON.stringify(tarefas));
     renderizarTarefas();
 }
 
 function renderizarTarefas() {
-    document.getElementById('lista-urgente').innerHTML = '';
-    document.getElementById('lista-atencao').innerHTML = '';
-    document.getElementById('lista-lembrar').innerHTML = '';
+    const listas = { 
+        urg: document.getElementById('lista-urgente'), 
+        ate: document.getElementById('lista-atencao'), 
+        lem: document.getElementById('lista-lembrar') 
+    };
 
-    const hoje = new Date();
+    // Limpa as listas antes de desenhar
+    Object.values(listas).forEach(l => l.innerHTML = '');
+
+    const hoje = new Date(); 
     hoje.setHours(0,0,0,0);
 
     tarefas.forEach(t => {
-        const dataTarefa = new Date(t.data);
-        const diffTempo = dataTarefa - hoje;
-        const diffDias = Math.ceil(diffTempo / (1000 * 60 * 60 * 24));
+        const dataTarefa = new Date(t.data + "T00:00:00");
+        const diffDias = Math.ceil((dataTarefa - hoje) / (1000 * 60 * 60 * 24));
 
-        let categoria = diffDias <= 3 ? 'lista-urgente' : (diffDias <= 7 ? 'lista-atencao' : 'lista-lembrar');
-        let classeCard = diffDias <= 3 ? 'card-urgente' : (diffDias <= 7 ? 'card-atencao' : 'card-lembrar');
+        let listaAlvo = diffDias <= 3 ? listas.urg : (diffDias <= 7 ? listas.ate : listas.lem);
+        let classeCor = diffDias <= 3 ? 'card-urgente' : (diffDias <= 7 ? 'card-atencao' : 'card-lembrar');
 
-        const div = document.createElement('div');
-        div.className = `card ${classeCard} ${t.concluida ? 'concluida' : ''}`;
-        
-        div.innerHTML = `
-            <input type="checkbox" class="checkbox-tarefa" 
-                   ${t.concluida ? 'checked' : ''} 
-                   onclick="alternarTarefa(${t.id})">
-            <div>
-                <strong>${t.materia}</strong>
-                <p>${t.descricao}</p>
-                <span>Entrega: ${dataTarefa.toLocaleDateString('pt-BR')}</span>
-            </div>
-        `;
-
-        document.getElementById(categoria).appendChild(div);
+        listaAlvo.innerHTML += `
+            <div class="card ${classeCor} ${t.concluida ? 'concluida' : ''}">
+                <input type="checkbox" class="checkbox-tarefa" ${t.concluida ? 'checked' : ''} onclick="alternarTarefa(${t.id})">
+                <div style="flex: 1;">
+                    <strong>${t.materia}</strong>
+                    <p>${t.descricao}</p>
+                    <small>📅 ${dataTarefa.toLocaleDateString('pt-BR')}</small>
+                </div>
+                <button onclick="excluirTarefa(${t.id})" style="background:none; color:#ff4d4d; padding:0; font-size:12px;">✖</button>
+            </div>`;
     });
 }

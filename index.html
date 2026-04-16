@@ -3,37 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Organizador Escolar</title>
+    <title>Meu Painel de Estudos</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="header-section">
-        <h1>Organizador de Estudos</h1>
-        <div class="input-section">
-            <input type="text" id="materia" placeholder="Matéria (ex: Matemática)">
-            <input type="text" id="tarefa" placeholder="Descrição da prova/trabalho">
-            <input type="date" id="dataEntrega">
-            <button onclick="adicionarTarefa()">Adicionar Tarefa</button>
-        </div>
-    </div>
+    <nav class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li class="active">📅 Tarefas</li>
+        </ul>
+    </nav>
 
-    <div class="board">
-        <div class="column" id="col-urgente">
-            <h2 style="color: #ff6b6b;">🔴 Urgente</h2>
-            <div class="lista" id="lista-urgente"></div>
-        </div>
+    <main class="content">
+        <div id="view-tarefas" class="tela">
+            <div class="header-section">
+                <h1>Organizador de Estudos</h1>
+                <div class="input-section">
+                    <input type="text" id="materia" placeholder="Matéria (ex: Física)">
+                    <input type="text" id="tarefa" placeholder="O que precisa fazer?">
+                    <input type="date" id="dataEntrega">
+                    <button onclick="adicionarTarefa()">Adicionar Tarefa</button>
+                </div>
+            </div>
 
-        <div class="column" id="col-atencao">
-            <h2 style="color: #BF932A;">🟡 Atenção</h2>
-            <div class="lista" id="lista-atencao"></div>
+            <div class="board">
+                <div class="column">
+                    <h2 style="color: #ff6b6b;">🚩 Urgente</h2>
+                    <div class="lista" id="lista-urgente"></div>
+                </div>
+                <div class="column">
+                    <h2 style="color: #BF932A;">⚠️ Atenção</h2>
+                    <div class="lista" id="lista-atencao"></div>
+                </div>
+                <div class="column">
+                    <h2 style="color: #537942;">💭 Lembrar</h2>
+                    <div class="lista" id="lista-lembrar"></div>
+                </div>
+            </div>
         </div>
-
-        <div class="column" id="col-lembrar">
-            <h2 style="color: #537942;">🟢 Lembrar</h2>
-            <div class="lista" id="lista-lembrar"></div>
-        </div>
-    </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
